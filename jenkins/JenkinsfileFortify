@@ -1,6 +1,6 @@
 #!groovy
 /*
- * (c) Copyright 2024 Swiss Post Ltd.
+ * (c) Copyright 2025 Swiss Post Ltd.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,7 +33,7 @@ properties([
 
 node {
 	timestamps {
-		env.JAVA_HOME = "${tool 'jdk-17'}"
+		env.JAVA_HOME = "${tool 'jdk-21.0.5'}"
 		env.PATH = "${tool 'Fortify_21.1.2'}/Fortify_SCA_and_Apps_21.1.2/bin:${tool 'maven-3'}/bin:${env.PATH}"
 
 		step([$class: 'StashNotifier'])
