@@ -62,3 +62,7 @@ done
 for file in ../e-voting-libraries-ui/target/e-voting-libraries-ui-*.zip; do
     [[ -f "$file" ]] && write_checksum "$file"
 done
+
+for file in ../e-voting-libraries-toolbox/target/e-voting-libraries-toolbox-*.jar; do
+    [[ -f "$file" ]] && write_checksum "$file"
+done
