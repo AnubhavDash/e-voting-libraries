@@ -35,34 +35,31 @@ cat > "$hash_path/$hash_filename" << 'EOF'
 |----------|---------|----------|
 EOF
 
-for file in ../e-voting-libraries-architecture/target/e-voting-libraries-architecture-*.jar; do
-    [[ -f "$file" ]] && write_checksum "$file"
-done
+# Modules to process
+modules=(
+  e-voting-libraries-architecture
+  e-voting-libraries-direct-trust
+  e-voting-libraries-domain
+  e-voting-libraries-multitenancy
+  e-voting-libraries-protocol-algorithms
+  e-voting-libraries-xml
+  e-voting-libraries-ui
+  e-voting-libraries-toolbox
+)
 
-for file in ../e-voting-libraries-direct-trust/target/e-voting-libraries-direct-trust-*.jar; do
-    [[ -f "$file" ]] && write_checksum "$file"
-done
+# Loop through modules
+for module in "${modules[@]}"; do
+    target="../$module/target"
+    [[ -d "$target" ]] || continue
 
-for file in ../e-voting-libraries-domain/target/e-voting-libraries-domain-*.jar; do
-    [[ -f "$file" ]] && write_checksum "$file"
-done
+    # Determine extension (.jar or .zip)
+    ext="jar"
+    [[ "$module" == "e-voting-libraries-ui" ]] && ext="zip"
 
-for file in ../e-voting-libraries-multitenancy/target/e-voting-libraries-multitenancy-*.jar; do
-    [[ -f "$file" ]] && write_checksum "$file"
-done
-
-for file in ../e-voting-libraries-protocol-algorithms/target/e-voting-libraries-protocol-algorithms-*.jar; do
-    [[ -f "$file" ]] && write_checksum "$file"
-done
-
-for file in ../e-voting-libraries-xml/target/e-voting-libraries-xml-*.jar; do
-    [[ -f "$file" ]] && write_checksum "$file"
-done
-
-for file in ../e-voting-libraries-ui/target/e-voting-libraries-ui-*.zip; do
-    [[ -f "$file" ]] && write_checksum "$file"
-done
-
-for file in ../e-voting-libraries-toolbox/target/e-voting-libraries-toolbox-*.jar; do
-    [[ -f "$file" ]] && write_checksum "$file"
+    # Find main artefacts (exclude sources and javadoc)
+    while IFS= read -r file; do
+        write_checksum "$file"
+    done < <(find "$target" -type f -name "*.${ext}" \
+        ! -name "*-sources.${ext}" \
+        ! -name "*-javadoc.${ext}")
 done
