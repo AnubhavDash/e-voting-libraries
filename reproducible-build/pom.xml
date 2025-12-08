@@ -21,7 +21,7 @@
 	<parent>
 		<groupId>ch.post.it.evoting.evotinglibraries</groupId>
 		<artifactId>e-voting-libraries</artifactId>
-		<version>1.5.2.2-b2</version>
+		<version>1.6.0.0-b9</version>
 	</parent>
 
 	<artifactId>reproducible-build</artifactId>
@@ -76,6 +76,7 @@
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>exec-maven-plugin</artifactId>
+				<version>${exec-maven-plugin.version}</version>
 				<inherited>false</inherited>
 				<executions>
 					<execution>
@@ -88,8 +89,8 @@
 							<executable>bash</executable>
 							<arguments>
 								<argument>generateChecksum.sh</argument>
-								<argument>${parent.artifactId}</argument>
-								<argument>${parent.version}</argument>
+								<argument>${project.parent.artifactId}</argument>
+								<argument>${project.parent.version}</argument>
 								<argument>../target</argument>
 							</arguments>
 						</configuration>
